@@ -1,0 +1,8 @@
+fastapi
+uvicorn
+sqlalchemy
+asyncpg
+passlib
+pyjwt
+pydantic
+python-dotenv
