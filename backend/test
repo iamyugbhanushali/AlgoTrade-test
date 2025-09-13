@@ -1,0 +1,44 @@
+[
+    {
+        "indicator": "rsi",
+        "operator": "<",
+        "value": 30.0,
+        "action": "buy"
+    },
+    {
+        "indicator": "rsi",
+        "operator": ">",
+        "value": 70.0,
+        "action": "sell"
+    },
+    {
+        "indicator": "rsi",
+        "operator": ">",
+        "value": 70.0,
+        "action": "sell"
+    },
+    {
+        "indicator": "rsi",
+        "operator": "<",
+        "value": 20,
+        "action": "buy"
+    },
+    {
+        "indicator": "rsi",
+        "operator": ">",
+        "value": 70.0,
+        "action": "sell"
+    },
+    {
+        "indicator": "rsi",
+        "operator": "<",
+        "value": 30.0,
+        "action": "buy"
+    },
+    {
+        "indicator": "rsi",
+        "operator": ">",
+        "value": 70.0,
+        "action": "sell"
+    }
+]
