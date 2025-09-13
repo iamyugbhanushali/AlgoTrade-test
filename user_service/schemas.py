@@ -1,5 +1,4 @@
 from typing import Optional
-from uuid import UUID
 from pydantic import BaseModel, EmailStr
 
 class UserCreate(BaseModel):
@@ -8,13 +7,13 @@ class UserCreate(BaseModel):
     password: str
 
 class UserRead(BaseModel):
-    id: UUID
+    id: str
     email: EmailStr
     username: str
     display_name: Optional[str] = ""
 
     class Config:
-        orm_mode = True
+        from_attributes = True
 
 class UserUpdate(BaseModel):
     display_name: Optional[str] = None

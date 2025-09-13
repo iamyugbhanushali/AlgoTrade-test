@@ -2,6 +2,7 @@ from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import or_
 from crud import get_user_by_email, get_user_by_username, create_user, get_user, update_user_display_name
+from database import User
 from schemas import UserCreate, UserRead, UserUpdate, Token
 from utils import verify_password, create_access_token
 from fastapi.security import OAuth2PasswordBearer, OAuth2PasswordRequestForm
@@ -33,6 +34,20 @@ async def get_current_user(token: str = Depends(oauth2_scheme), db: AsyncSession
 
 @router.post("/register", response_model=Token)
 async def register(user_create: UserCreate, db: AsyncSession = Depends(get_db)):
+    # Basic validation for required fields
+    if not user_create.email or not user_create.username or not user_create.password:
+        raise HTTPException(status_code=400, detail="Email, username, and password are required.")
+
+    # Email format validation (simple regex)
+    import re
+    email_regex = r"^[\w\.-]+@[\w\.-]+\.\w+$"
+    if not re.match(email_regex, user_create.email):
+        raise HTTPException(status_code=400, detail="Invalid email format.")
+
+    # Password length check
+    if len(user_create.password) < 6:
+        raise HTTPException(status_code=400, detail="Password must be at least 6 characters.")
+
     if await get_user_by_email(db, user_create.email):
         raise HTTPException(status_code=409, detail="Email already registered")
     if await get_user_by_username(db, user_create.username):

@@ -1,6 +1,6 @@
 from sqlalchemy.future import select
 from sqlalchemy.ext.asyncio import AsyncSession
-from models import User
+from database import User
 from utils import hash_password
 from typing import Optional
 
